@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>লক্ষ্মীপুর ফ্যাশন গ্যালারি</title>
+  <style>
+    :root {
+      --bg: #0b1120; --card: #131c31; --card2: #1a2540;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #f59e0b;
+      --accent-2: #10b981; --border: #26334d; --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 100; background: rgba(11, 17, 32, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: #000; font-weight: 800; display: grid; place-items: center; font-size: 20px; }
+    .brand h1 { font-size: 16px; color: var(--accent); }
+    .brand p { font-size: 11px; color: var(--muted); }
+
+    /* Buttons */
+    .btn { border: none; border-radius: 8px; padding: 10px 14px; font-weight: 600; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; transition: 0.2s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent-2); color: #052e16; width: 100%; }
+    .btn-whatsapp { background: #25d366; color: #fff; flex: 1; }
+    .btn-ai { background: #8b5cf6; color: #fff; flex: 1; }
+    .btn-outline { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+
+    /* Notice & Fees */
+    .notice-bar { background: linear-gradient(135deg, #7c2d12, #9a3412); color: #ffedd5; padding: 12px; border-radius: 12px; font-size: 13px; margin-bottom: 16px; border: 1px solid #ea580c; text-align: center; font-weight: 600; }
+    .fee-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 16px; display: flex; justify-content: space-around; text-align: center; }
+    .fee-item h4 { font-size: 12px; color: var(--muted); }
+    .fee-item p { font-size: 15px; font-weight: 700; color: var(--accent); margin-top: 4px; }
+
+    /* Search & Filter */
+    .search-input { width: 100%; padding: 12px 16px; border-radius: 10px; background: var(--card); color: var(--text); border: 1px solid var(--border); font-size: 14px; margin-bottom: 12px; }
+    .category-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+    .cat-btn { white-space: nowrap; padding: 8px 16px; border-radius: 999px; background: var(--card); color: var(--muted); border: 1px solid var(--border); cursor: pointer; font-size: 13px; }
+    .cat-btn.active { background: var(--accent); color: #000; font-weight: 700; border-color: var(--accent); }
+
+    /* Product Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 200px; object-fit: cover; background: #0f172a; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .cat-tag { font-size: 11px; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+    .share-btn { background: none; border: none; color: var(--muted); cursor: pointer; padding: 4px; }
+    .card h3 { font-size: 16px; line-height: 1.3; }
+    .price { font-size: 18px; font-weight: 800; color: var(--accent-2); }
+    .card-actions { display: flex; gap: 6px; margin-top: auto; }
+    .order-now-btn { background: var(--accent); color: #000; font-weight: 700; }
+
+    /* Modals */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 200; place-items: center; padding: 16px; }
+    .modal-overlay.open { display: grid; }
+    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 500px; padding: 20px; max-height: 90vh; overflow-y: auto; position: relative; }
+    .close-modal { position: absolute; top: 15px; right: 15px; background: var(--card2); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+    .form-control { width: 100%; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); color: #fff; font-size: 14px; }
+
+    /* Admin Panel */
+    .admin-panel { display: none; background: var(--card2); border: 2px solid var(--accent); border-radius: 16px; padding: 20px; margin-bottom: 24px; }
+    .admin-panel.open { display: block; }
+    .order-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    .order-header { display: flex; justify-content: space-between; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">L</div>
+      <div>
+        <h1>লক্ষ্মীপুর ফ্যাশন গ্যালারি</h1>
+        <p>২৪/৭ প্রিমিয়াম অনলাইন শপ</p>
+      </div>
+    </div>
+    <button class="btn btn-outline" onclick="toggleAdminPanel()">⚙️ অ্যাডমিন</button>
+  </header>
+
+  <div class="container">
+
+    <!-- Advance Payment Notice -->
+    <div class="notice-bar">
+      ⚠️ জরুরি ঘোষণা: যেকোনো অর্ডার কনফার্ম করতে ডেলিভারি চার্জ অবশ্যই অগ্রিম বিকাশ/নগদ-এ প্রদান করতে হবে।
+    </div>
+
+    <div class="fee-card">
+      <div class="fee-item">
+        <h4>লক্ষ্মীপুর শহরের ভেতর</h4>
+        <p>ডেলিভারি চার্জ: ৳৯০</p>
+      </div>
+      <div class="fee-item">
+        <h4>লক্ষ্মীপুরের বাইরে (সারাদেশ)</h4>
+        <p>ডেলিভারি চার্জ: ৳১৮০</p>
+      </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h3 style="color: var(--accent);">👑 অ্যাডমিন অর্ডার ম্যানেজমেন্ট</h3>
+        <button class="btn btn-danger btn-sm" onclick="toggleAdminPanel()">বন্ধ করুন</button>
+      </div>
+      <div id="ordersContainer">
+        <p style="color: var(--muted);">কোনো নতুন অর্ডার জমা পড়েনি।</p>
+      </div>
+    </div>
+
+    <!-- Search & Category -->
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 পণ্য খুঁজুন (শার্ট, ঘড়ি, ব্রা, থ্রি-পিস)..." oninput="renderProducts()">
+    <div id="categoryScroll" class="category-scroll"></div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid"></div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <button class="btn btn-outline" style="width: 200px;" onclick="loadMore()">আরও পণ্য দেখুন...</button>
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="modal-overlay">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModal('orderModal')">✕</button>
+      <h3 style="color: var(--accent); margin-bottom: 15px;">🛒 পণ্য অর্ডার ফরম</h3>
+      <p id="selectedProductInfo" style="font-size: 13px; color: var(--muted); margin-bottom: 15px;"></p>
+      
+      <form onsubmit="handleOrderSubmit(event)">
+        <div class="form-group">
+          <label>আপনার নাম *</label>
+          <input type="text" id="custName" class="form-control" required placeholder="সম্পূর্ণ নাম লিখুন">
+        </div>
+        <div class="form-group">
+          <label>মোবাইল নম্বর *</label>
+          <input type="tel" id="custPhone" class="form-control" required placeholder="সচল মোবাইল নম্বর">
+        </div>
+        <div class="form-group">
+          <label>সম্পূর্ণ ডেলিভারি ঠিকানা *</label>
+          <input type="text" id="custAddress" class="form-control" required placeholder="বাসা/রোড/থানা/জেলা">
+        </div>
+        <div class="form-group">
+          <label>ডেলিভারি এলাকা নির্বাচন করুন *</label>
+          <select id="deliveryZone" class="form-control" onchange="updateTotalAmount()">
+            <option value="90">লক্ষ্মীপুর শহরের ভেতর (ডেলিভারি চার্জ ৳৯০)</option>
+            <option value="180">লক্ষ্মীপুরের বাইরে / সারাদেশ (ডেলিভারি চার্জ ৳১৮০)</option>
+          </select>
+        </div>
+        <div class="form-group" style="background: rgba(16, 185, 129, 0.1); padding: 10px; border-radius: 8px;">
+          <label style="color: var(--accent-2); font-weight: bold;">অগ্রিম পেমেন্ট কনফার্মেশন</label>
+          <p style="font-size: 12px; color: #fff; margin-bottom: 10px;">আমাদের বিকাশ/নগদ মার্চেন্ট: 01734883213 নাম্বারে ডেলিভারি চার্জ সেন্ড মানি করুন।</p>
+          <input type="text" id="trxId" class="form-control" required placeholder="যে নাম্বারে টাকা পাঠিয়েছেন ও TrxID লিখুন">
+        </div>
+        
+        <div style="margin: 15px 0; font-size: 16px; font-weight: bold;">
+          মোট প্রদেয়: <span id="totalAmountDisplay" style="color: var(--accent-2);">৳0</span>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">অর্ডার কনফার্ম করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- AI Assistant Modal -->
+  <div id="aiModal" class="modal-overlay">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModal('aiModal')">✕</button>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+        <div style="background: var(--ai); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 20px;">🤖</div>
+        <div>
+          <h3 style="color: #8b5cf6;">প্রোডাক্ট ইন্টেলিজেন্স অ্যাসিস্ট্যান্ট</h3>
+          <p style="font-size: 11px; color: var(--muted);">গভীর পণ্যের বিবরণ ও ব্যবহার নির্দেশিকা</p>
+        </div>
+      </div>
+      <div id="aiContent" style="font-size: 14px; line-height: 1.6; color: #cbd5e1; background: var(--card2); padding: 16px; border-radius: 12px; min-height: 150px;">
+        তথ্য লোড হচ্ছে...
+      </div>
+      <div style="margin-top: 20px;">
+        <button class="btn btn-outline" onclick="closeModal('aiModal')">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Configuration
+    const categories = ["সব পণ্য", "ঘড়ি", "ইননারওয়্যার", "পাঞ্জাবি", "শাড়ি ও থ্রি-পিস", "জুতা ও গ্যাজেট"];
+    let selectedCategory = "সব পণ্য";
+    let visibleProductsCount = 12;
+    let ordersList = JSON.parse(localStorage.getItem('lfg_orders')) || [];
+    let activeProductForOrder = null;
+
+    // Mega Catalog Database Generator
+    const baseItems = [
+      { name: "প্রিমিয়াম লেদার স্ট্র্যাপ ঘড়ি", cat: "ঘড়ি", price: 1250, desc: "উন্নত মানের লেদার এবং জাপান কোয়ার্টজ মুভমেন্ট দ্বারা তৈরি। দৈনন্দিন ব্যবহারের জন্য অত্যন্ত টেকসই ও প্রিমিয়াম লুক।" },
+      { name: "ওয়াটারপ্রুফ স্পোর্টস স্মার্ট ওয়াচ", cat: "ঘড়ি", price: 2450, desc: "হার্ট রেট মনিটর, স্লিপ ট্র্যাকার এবং আইপি ৬৮ ওয়াটার রেজিস্ট্যান্স। দীর্ঘস্থায়ী ব্যাটারি ব্যাকআপ।" },
+      { name: "লেডিস সফট কটন কমফোর্ট ব্রা", cat: "ইননারওয়্যার", price: 450, desc: "১০০% ব্রিদেবল প্রিমিয়াম কটন। সারাদিন ব্যবহারের জন্য আরামদায়ক এবং স্কিন-ফ্রেন্ডলি ইলাস্টিক।" },
+      { name: "মেনজ প্রিমিয়াম মডাল বক্সার শর্টস", cat: "ইননারওয়্যার", price: 320, desc: "আল্টরা-সফট মডাল ফেব্রিক। অ্যান্টি-চাফিং ডিজাইন যা সর্বোচ্চ কমফোর্ট প্রদান করে।" },
+      { name: "এক্সক্লুসিভ ইন্ডিয়ান সিল্ক শাড়ি", cat: "শাড়ি ও থ্রি-পিস", price: 3500, desc: "উন্নত মানের জড়ি এবং সফট সিল্কের কাজ। যেকোনো পার্টি বা উৎসবের জন্য পারফেক্ট।" },
+      { name: "ডিজাইনার এমব্রয়ডারি লন থ্রি-পিস", cat: "শাড়ি ও থ্রি-পিস", price: 1850, desc: "পিওর কটন ওড়না এবং ডিজিটাল প্রিন্ট কামিজ। গরমে আরামদায়ক এবং আধুনিক কাটিং।" },
+      { name: "প্রিমিয়াম প্রি-ওয়াশড গ্যাবাডিন শার্ট", cat: "পাঞ্জাবি", price: 1150, desc: "স্লিম ফিট কাটিং এবং প্রি-হিট কটন ফেব্রিক। কালার গ্যারান্টিযুক্ত।" },
+      { name: "এম্ব্রয়ডারি প্রিমিয়াম ইন্ডি কটন পাঞ্জাবি", cat: "পাঞ্জাবি", price: 1650, desc: "পাঞ্জের কলার এবং বুকে নিখুঁত হাতের কাজ। সুতি কাপড়ের তৈরি যা অত্যন্ত আরামদায়ক।" },
+      { name: "অরিজিনাল লেদার ফরমাল শুজ", cat: "জুতা ও গ্যাজেট", price: 2800, desc: "কাউ-হাইড লেদার এবং পিইউ সোল। কর্পোরেট মিটিং বা ওয়েডিংয়ের জন্য সেরা চয়েস।" }
+    ];
+
+    let allProducts = [];
+    function generateCatalog() {
+      for(let i = 1; i <= 2000; i++) {
+        const base = baseItems[i % baseItems.length];
+        allProducts.push({
+          id: i,
+          name: `${base.name} #${i}`,
+          cat: base.cat,
+          price: base.price + ((i % 10) * 50),
+          desc: base.desc
+        });
+      }
+    }
+    generateCatalog();
+
+    // UI Rendering
+    function init() {
+      const catScroll = document.getElementById('categoryScroll');
+      catScroll.innerHTML = categories.map(c => 
+        `<button class="cat-btn ${c === selectedCategory ? 'active' : ''}" onclick="filterCategory('${c}')">${c}</button>`
+      ).join('');
+      
+      renderProducts();
+      renderAdminOrders();
+    }
+
+    function filterCategory(cat) {
+      selectedCategory = cat;
+      visibleProductsCount = 12;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.toggle('active', b.textContent === cat);
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const grid = document.getElementById('productGrid');
+      
+      const filtered = allProducts.filter(p => {
+        const matchesCat = (selectedCategory === "সব পণ্য" || p.cat === selectedCategory);
+        const matchesSearch = p.name.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      const displayList = filtered.slice(0, visibleProductsCount);
+      
+      if(displayList.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--muted);">কোনো পণ্য পাওয়া যায়নি।</p>`;
+        return;
+      }
+
+      grid.innerHTML = displayList.map(p => `
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80" alt="${p.name}">
+          <div class="card-body">
+            <div class="card-top">
+              <span class="cat-tag">${p.cat}</span>
+              <button class="share-btn" onclick="shareProduct('${p.name}', ${p.price})">🔗 শেয়ার</button>
+            </div>
+            <h3>${p.name}</h3>
+            <div class="price">৳${p.price.toLocaleString('en-BD')}</div>
+            <p style="font-size: 11px; color: var(--muted);">${p.desc.substring(0, 50)}...</p>
+            <div class="card-actions">
+              <button class="btn btn-ai btn-sm" onclick="openAIModal('${p.name}', '${p.cat}', '${p.desc}')">🤖 AI</button>
+              <button class="btn order-now-btn btn-sm" onclick="openOrderModal(${p.id})">🛒 অর্ডার</button>
+            </div>
+            <a href="https://wa.me/8801734883213?text=${encodeURIComponent('হ্যালো, এই পণ্যটি কিনতে চাই: ' + p.name)}" class="btn btn-whatsapp btn-sm" target="_blank">💬 WhatsApp</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadMore() {
+      visibleProductsCount += 12;
+      renderProducts();
+    }
+
+    // Modal Handlers
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('open');
+    }
+
+    function openOrderModal(productId) {
+      activeProductForOrder = allProducts.find(p => p.id === productId);
+      document.getElementById('selectedProductInfo').textContent = `নির্বাচিত পণ্য: ${activeProductForOrder.name} (মূল্য: ৳${activeProductForOrder.price})`;
+      updateTotalAmount();
+      document.getElementById('orderModal').classList.add('open');
+    }
+
+    function updateTotalAmount() {
+      const deliveryFee = Number(document.getElementById('deliveryZone').value);
+      const total = activeProductForOrder.price + deliveryFee;
+      document.getElementById('totalAmountDisplay').textContent = `৳${total.toLocaleString('en-BD')}`;
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const deliveryFee = Number(document.getElementById('deliveryZone').value);
+      const total = activeProductForOrder.price + deliveryFee;
+      
+      const newOrder = {
+        id: 'LFG-' + Date.now().toString().slice(-5),
+        productName: activeProductForOrder.name,
+        totalAmount: total,
+        customerName: document.getElementById('custName').value,
+        customerPhone: document.getElementById('custPhone').value,
+        deliveryAddress: document.getElementById('custAddress').value,
+        trxId: document.getElementById('trxId').value,
+        date: new Date().toLocaleString('bn-BD', {timeZone: 'Asia/Dhaka'})
+      };
+
+      ordersList.unshift(newOrder);
+      localStorage.setItem('lfg_orders', JSON.stringify(ordersList));
+      
+      renderAdminOrders();
+      closeModal('orderModal');
+      e.target.reset();
+      alert('✅ আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে এবং অ্যাডমিন প্যানেলে যুক্ত হয়েছে!');
+    }
+
+    function openAIModal(name, cat, baseDesc) {
+      const modal = document.getElementById('aiModal');
+      const content = document.getElementById('aiContent');
+      modal.classList.add('open');
+      
+      let aiAnalysis = `<strong>${name}</strong> একটি অত্যন্ত আকর্ষণীয় ${cat}।<br><br>`;
+      if(cat.includes("ইননারওয়্যার")) {
+        aiAnalysis += "🔹 <strong>কেন কিনবেন:</strong> আপনার দৈনন্দিন কমফোর্ট এবং স্কিনের সুরক্ষার কথা চিন্তা করে এটি ১০০% প্রিমিয়াম ফেব্রিক দিয়ে তৈরি।<br>";
+        aiAnalysis += "🔹 <strong>ব্যবহার ও যত্ন:</strong> এটি হাতে ধোয়ার পরামর্শ দেওয়া হচ্ছে। কড়া রোদে বেশিক্ষণ না শুকিয়ে ছায়াযুক্ত স্থানে শুকালে ইলাস্টিক দীর্ঘদিন ভালো থাকবে।";
+      } else if(cat.includes("ঘড়ি")) {
+        aiAnalysis += "🔹 <strong>কেন কিনবেন:</strong> প্রিমিয়াম মেকানিজম এবং আধুনিক ডিজাইনের সংমিশ্রণ। এটি আপনার ব্যক্তিত্বকে আরও আকর্ষণীয় করে তুলবে।<br>";
+        aiAnalysis += "🔹 <strong>ব্যবহার ও যত্ন:</strong> ওয়াটার রেজিস্ট্যান্ট হলেও অতিরিক্ত গরম পানি ও কেমিক্যাল থেকে দূরে রাখুন।";
+      } else {
+        aiAnalysis += `🔹 <strong>পণ্যের বিবরণ:</strong> ${baseDesc}<br>`;
+        aiAnalysis += "🔹 <strong>রক্ষণাবেক্ষণ:</strong> কালার ও স্থায়িত্ব ঠিক রাখতে মাইল্ড ডিটারজেন্ট ব্যবহার করুন।";
+      }
+      
+      content.innerHTML = aiAnalysis;
+    }
+
+    // Admin Panel
+    function toggleAdminPanel() {
+      const pass = prompt("অ্যাডমিন প্যানেলে প্রবেশ করতে পাসওয়ার্ড দিন:");
+      if(pass === "1234") {
+        document.getElementById('adminPanel').classList.toggle('open');
+      } else {
+        alert("ভুল পাসওয়ার্ড!");
+      }
+    }
+
+    function renderAdminOrders() {
+      const container = document.getElementById('ordersContainer');
+      if(ordersList.length === 0) return;
+
+      container.innerHTML = ordersList.map(o => `
+        <div class="order-item">
+          <div class="order-header">
+            <span>অর্ডার আইডি: ${o.id}</span>
+            <span>মোট: ৳${o.totalAmount}</span>
+          </div>
+          <p><strong>পণ্য:</strong> ${o.productName}</p>
+          <p><strong>গ্রাহক:</strong> ${o.customerName} (${o.customerPhone})</p>
+          <p><strong>ঠিকানা:</strong> ${o.deliveryAddress}</p>
+          <div style="background: rgba(16, 185, 129, 0.1); padding: 6px; border-radius: 4px; margin-top: 8px; font-size: 12px;">
+            🆔 <strong>জমা দেওয়া ট্রানজেকশন আইডি / তথ্য:</strong> ${o.trxId}
+          </div>
+          <p style="text-align: right; font-size: 11px; color: var(--muted); margin-top: 6px;">তারিখ: ${o.date}</p>
+        </div>
+      `).join('');
+    }
+
+    // Share utility
+    function shareProduct(name, price) {
+      const text = `লক্ষ্মীপুর ফ্যাশন গ্যালারি থেকে<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>লক্ষ্মীপুর ফ্যাশন গ্যালারি</title>
+  <style>
+    :root {
+      --bg: #0b1120; --card: #131c31; --card2: #1a2540;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #f59e0b;
+      --accent-2: #10b981; --border: #26334d; --danger: #ef4444;
+      --ai: #8b5cf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 100; background: rgba(11, 17, 32, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: #000; font-weight: 800; display: grid; place-items: center; font-size: 20px; }
+    .brand h1 { font-size: 16px; color: var(--accent); }
+    .brand p { font-size: 11px; color: var(--muted); }
+
+    /* Buttons */
+    .btn { border: none; border-radius: 8px; padding: 10px 14px; font-weight: 600; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; transition: 0.2s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { padding: 8px 10px; font-size: 12px; }
+    .btn-primary { background: var(--accent-2); color: #052e16; width: 100%; }
+    .btn-whatsapp { background: #25d366; color: #fff; width: 100%; }
+    .btn-ai { background: var(--ai); color: #fff; flex: 1; }
+    .btn-outline { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+
+    /* Notice & Fees */
+    .notice-bar { background: linear-gradient(135deg, #7c2d12, #9a3412); color: #ffedd5; padding: 12px; border-radius: 12px; font-size: 13px; margin-bottom: 16px; border: 1px solid #ea580c; text-align: center; font-weight: 600; }
+    .fee-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 16px; display: flex; justify-content: space-around; text-align: center; gap: 10px; }
+    .fee-item h4 { font-size: 12px; color: var(--muted); }
+    .fee-item p { font-size: 15px; font-weight: 700; color: var(--accent); margin-top: 4px; }
+
+    /* Search & Filter */
+    .search-input { width: 100%; padding: 12px 16px; border-radius: 10px; background: var(--card); color: var(--text); border: 1px solid var(--border); font-size: 14px; margin-bottom: 12px; }
+    .category-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
+    .cat-btn { white-space: nowrap; padding: 8px 16px; border-radius: 999px; background: var(--card); color: var(--muted); border: 1px solid var(--border); cursor: pointer; font-size: 13px; }
+    .cat-btn.active { background: var(--accent); color: #000; font-weight: 700; border-color: var(--accent); }
+
+    /* Product Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 200px; object-fit: cover; background: #0f172a; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; }
+    .cat-tag { font-size: 11px; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+    .share-btn { background: var(--card2); border: 1px solid var(--border); color: var(--text); border-radius: 6px; cursor: pointer; padding: 4px 8px; font-size: 11px; }
+    .card h3 { font-size: 16px; line-height: 1.3; }
+    .price { font-size: 18px; font-weight: 800; color: var(--accent-2); }
+    .card-actions { display: flex; gap: 6px; margin-top: auto; }
+    .order-now-btn { background: var(--accent); color: #000; font-weight: 700; flex: 1; }
+
+    /* Modals */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 200; place-items: center; padding: 16px; }
+    .modal-overlay.open { display: grid; }
+    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 500px; padding: 20px; max-height: 90vh; overflow-y: auto; position: relative; }
+    .close-modal { position: absolute; top: 15px; right: 15px; background: var(--card2); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+    .form-control { width: 100%; padding: 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); color: #fff; font-size: 14px; }
+
+    /* Admin Panel */
+    .admin-panel { display: none; background: var(--card2); border: 2px solid var(--accent); border-radius: 16px; padding: 20px; margin-bottom: 24px; }
+    .admin-panel.open { display: block; }
+    .order-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+    .order-header { display: flex; justify-content: space-between; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">L</div>
+      <div>
+        <h1>লক্ষ্মীপুর ফ্যাশন গ্যালারি</h1>
+        <p>২৪/৭ প্রিমিয়াম অনলাইন শপ</p>
+      </div>
+    </div>
+    <button class="btn btn-outline" onclick="toggleAdminPanel()">⚙️ অ্যাডমিন</button>
+  </header>
+
+  <div class="container">
+
+    <!-- Advance Payment Notice -->
+    <div class="notice-bar">
+      ⚠️ জরুরি ঘোষণা: যেকোনো অর্ডার কনফার্ম করতে ডেলিভারি চার্জ অবশ্যই অগ্রিম বিকাশ/নগদ-এ প্রদান করতে হবে।
+    </div>
+
+    <div class="fee-card">
+      <div class="fee-item">
+        <h4>লক্ষ্মীপুর শহরের ভেতর</h4>
+        <p>ডেলিভারি চার্জ: ৳৯০</p>
+      </div>
+      <div class="fee-item">
+        <h4>লক্ষ্মীপুরের বাইরে (সারাদেশ)</h4>
+        <p>ডেলিভারি চার্জ: ৳১৮০</p>
+      </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h3 style="color: var(--accent);">👑 অ্যাডমিন অর্ডার ম্যানেজমেন্ট</h3>
+        <button class="btn btn-danger btn-sm" onclick="toggleAdminPanel()">বন্ধ করুন</button>
+      </div>
+      <div id="ordersContainer">
+        <p style="color: var(--muted);">কোনো নতুন অর্ডার জমা পড়েনি।</p>
+      </div>
+    </div>
+
+    <!-- Search & Category -->
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 পণ্য খুঁজুন (শার্ট, ঘড়ি, ব্রা, থ্রি-পিস)..." oninput="renderProducts()">
+    <div id="categoryScroll" class="category-scroll"></div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid"></div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <button class="btn btn-outline" style="width: 200px;" onclick="loadMore()">আরও পণ্য দেখুন...</button>
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="modal-overlay">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModal('orderModal')">✕</button>
+      <h3 style="color: var(--accent); margin-bottom: 15px;">🛒 পণ্য অর্ডার ফরম</h3>
+      <p id="selectedProductInfo" style="font-size: 13px; color: var(--muted); margin-bottom: 15px;"></p>
+      
+      <form onsubmit="handleOrderSubmit(event)">
+        <div class="form-group">
+          <label>আপনার নাম *</label>
+          <input type="text" id="custName" class="form-control" required placeholder="সম্পূর্ণ নাম লিখুন">
+        </div>
+        <div class="form-group">
+          <label>মোবাইল নম্বর *</label>
+          <input type="tel" id="custPhone" class="form-control" required placeholder="সচল মোবাইল নম্বর">
+        </div>
+        <div class="form-group">
+          <label>সম্পূর্ণ ডেলিভারি ঠিকানা *</label>
+          <input type="text" id="custAddress" class="form-control" required placeholder="বাসা/রোড/থানা/জেলা">
+        </div>
+        <div class="form-group">
+          <label>ডেলিভারি এলাকা নির্বাচন করুন *</label>
+          <select id="deliveryZone" class="form-control" onchange="updateTotalAmount()">
+            <option value="90">লক্ষ্মীপুর শহরের ভেতর (ডেলিভারি চার্জ ৳৯০)</option>
+            <option value="180">লক্ষ্মীপুরের বাইরে / সারাদেশ (ডেলিভারি চার্জ ৳১৮০)</option>
+          </select>
+        </div>
+        <div class="form-group" style="background: rgba(16, 185, 129, 0.1); padding: 10px; border-radius: 8px;">
+          <label style="color: var(--accent-2); font-weight: bold;">অগ্রিম পেমেন্ট কনফার্মেশন</label>
+          <p style="font-size: 12px; color: #fff; margin-bottom: 10px;">আমাদের বিকাশ/নগদ মার্চেন্ট: 01734883213 নাম্বারে ডেলিভারি চার্জ সেন্ড মানি করুন।</p>
+          <input type="text" id="trxId" class="form-control" required placeholder="যে নাম্বারে টাকা পাঠিয়েছেন ও TrxID লিখুন">
+        </div>
+        
+        <div style="margin: 15px 0; font-size: 16px; font-weight: bold;">
+          মোট প্রদেয়: <span id="totalAmountDisplay" style="color: var(--accent-2);">৳0</span>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">অর্ডার কনফার্ম করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- AI Assistant Modal -->
+  <div id="aiModal" class="modal-overlay">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModal('aiModal')">✕</button>
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+        <div style="background: var(--ai); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 20px;">🤖</div>
+        <div>
+          <h3 style="color: #8b5cf6;">প্রোডাক্ট ইন্টেলিজেন্স অ্যাসিস্ট্যান্ট</h3>
+          <p style="font-size: 11px; color: var(--muted);">গভীর পণ্যের বিবরণ ও ব্যবহার নির্দেশিকা</p>
+        </div>
+      </div>
+      <div id="aiContent" style="font-size: 14px; line-height: 1.6; color: #cbd5e1; background: var(--card2); padding: 16px; border-radius: 12px; min-height: 150px;">
+        তথ্য লোড হচ্ছে...
+      </div>
+      <div style="margin-top: 20px;">
+        <button class="btn btn-outline" onclick="closeModal('aiModal')">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const categories = ["সব পণ্য", "ঘড়ি", "ইননারওয়্যার", "পাঞ্জাবি", "শাড়ি ও থ্রি-পিস", "জুতা ও গ্যাজেট"];
+    let selectedCategory = "সব পণ্য";
+    let visibleProductsCount = 12;
+    let ordersList = JSON.parse(localStorage.getItem('lfg_orders')) || [];
+    let activeProductForOrder = null;
+
+    const baseItems = [
+      { name: "প্রিমিয়াম লেদার স্ট্র্যাপ ঘড়ি", cat: "ঘড়ি", price: 1250, img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80", desc: "উন্নত মানের লেদার এবং জাপান কোয়ার্টজ মুভমেন্ট দ্বারা তৈরি। দৈনন্দিন ব্যবহারের জন্য অত্যন্ত টেকসই ও প্রিমিয়াম লুক।" },
+      { name: "ওয়াটারপ্রুফ স্পোর্টস স্মার্ট ওয়াচ", cat: "ঘড়ি", price: 2450, img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=500&q=80", desc: "হার্ট রেট মনিটর, স্লিপ ট্র্যাকার এবং ওয়াটার রেজিস্ট্যান্স। দীর্ঘস্থায়ী ব্যাটারি ব্যাকআপ।" },
+      { name: "লেডিস সফট কটন কমফোর্ট ব্রা", cat: "ইননারওয়্যার", price: 450, img: "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=500&q=80", desc: "১০০% ব্রিদেবল প্রিমিয়াম কটন। সারাদিন ব্যবহারের জন্য আরামদায়ক এবং স্কিন-ফ্রেন্ডলি ইলাস্টিক।" },
+      { name: "মেনজ প্রিমিয়াম মডাল বক্সার শর্টস", cat: "ইননারওয়্যার", price: 320, img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=500&q=80", desc: "আল্টরা-সফট মডাল ফেব্রিক। অ্যান্টি-চাফিং ডিজাইন যা সর্বোচ্চ কমফোর্ট প্রদান করে।" },
+      { name: "এক্সক্লুসিভ ইন্ডিয়ান সিল্ক শাড়ি", cat: "শাড়ি ও থ্রি-পিস", price: 3500, img: "https://images.unsplash.com/photo-1610030469983-98e56d690193?auto=format&fit=crop&w=500&q=80", desc: "উন্নত মানের জড়ি এবং সফট সিল্কের কাজ। যেকোনো পার্টি বা উৎসবের জন্য পারফেক্ট।" },
+      { name: "ডিজাইনার এমব্রয়ডারি লন থ্রি-পিস", cat: "শাড়ি ও থ্রি-পিস", price: 1850, img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=500&q=80", desc: "পিওর কটন ওড়না এবং ডিজিটাল প্রিন্ট কামিজ। গরমে আরামদায়ক এবং আধুনিক কাটিং।" },
+      { name: "প্রিমিয়াম প্রি-ওয়াশড গ্যাবাডিন শার্ট", cat: "পাঞ্জাবি", price: 1150, img: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=500&q=80", desc: "স্লিম ফিট কাটিং এবং প্রি-হিট কটন ফেব্রিক। কালার গ্যারান্টিযুক্ত।" },
+      { name: "এম্ব্রয়ডারি প্রিমিয়াম ইন্ডি কটন পাঞ্জাবি", cat: "পাঞ্জাবি", price: 1650, img: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=500&q=80", desc: "কলার এবং বুকে নিখুঁত হাতের কাজ। সুতি কাপড়ের তৈরি যা অত্যন্ত আরামদায়ক।" },
+      { name: "অরিজিনাল লেদার ফরমাল শুজ", cat: "জুতা ও গ্যাজেট", price: 2800, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80", desc: "প্রিমিয়াম সোল ও আরামদায়ক ইনসোল। দৈনন্দিন ও অনুষ্ঠান উভয়ের জন্য মানানসই।" }
+    ];
+
+    let allProducts = [];
+    function generateCatalog() {
+      for (let i = 1; i <= 2000; i++) {
+        const base = baseItems[i % baseItems.length];
+        allProducts.push({
+          id: i,
+          name: `${base.name} #${i}`,
+          cat: base.cat,
+          price: base.price + ((i % 10) * 50),
+          img: base.img,
+          desc: base.desc
+        });
+      }
+    }
+    generateCatalog();
+
+    function init() {
+      const catScroll = document.getElementById('categoryScroll');
+      catScroll.innerHTML = categories.map(c =>
+        `<button class="cat-btn ${c === selectedCategory ? 'active' : ''}" onclick="filterCategory('${c}')">${c}</button>`
+      ).join('');
+      renderProducts();
+      renderAdminOrders();
+    }
+
+    function filterCategory(cat) {
+      selectedCategory = cat;
+      visibleProductsCount = 12;
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.toggle('active', b.textContent === cat);
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const grid = document.getElementById('productGrid');
+      const filtered = allProducts.filter(p => {
+        const matchesCat = (selectedCategory === "সব পণ্য" || p.cat === selectedCategory);
+        const matchesSearch = p.name.toLowerCase().includes(query) || p.cat.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      const displayList = filtered.slice(0, visibleProductsCount);
+      if (displayList.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--muted);">কোনো পণ্য পাওয়া যায়নি।</p>`;
+        return;
+      }
+
+      grid.innerHTML = displayList.map(p => `
+        <div class="card">
+          <img src="${p.img}" alt="${p.name}" loading="lazy">
+          <div class="card-body">
+            <div class="card-top">
+              <span class="cat-tag">${p.cat}</span>
+              <button class="share-btn" onclick="shareProduct('${p.name.replace(/'/g, "\\'")}', ${p.price})">🔗 শেয়ার</button>
+            </div>
+            <h3>${p.name}</h3>
+            <div class="price">৳${p.price.toLocaleString('en-BD')}</div>
+            <p style="font-size: 12px; color: var(--muted);">${p.desc}</p>
+            <div class="card-actions">
+              <button class="btn btn-ai btn-sm" onclick="openAIModal('${p.name.replace(/'/g, "\\'")}', '${p.cat}', '${p.desc.replace(/'/g, "\\'")}')">🤖 AI তথ্য</button>
+              <button class="btn order-now-btn btn-sm" onclick="openOrderModal(${p.id})">🛒 অর্ডার</button>
+            </div>
+            <a href="https://wa.me/8801734883213?text=${encodeURIComponent('হ্যালো, এই পণ্যটি কিনতে চাই: ' + p.name)}" class="btn btn-whatsapp btn-sm" target="_blank">💬 WhatsApp</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadMore() {
+      visibleProductsCount += 12;
+      renderProducts();
+    }
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('open');
+    }
+
+    function openOrderModal(productId) {
+      activeProductForOrder = allProducts.find(p => p.id === productId);
+      document.getElementById('selectedProductInfo').textContent = `নির্বাচিত পণ্য: ${activeProductForOrder.name} (মূল্য: ৳${activeProductForOrder.price})`;
+      updateTotalAmount();
+      document.getElementById('orderModal').classList.add('open');
+    }
+
+    function updateTotalAmount() {
+      if (!activeProductForOrder) return;
+      const deliveryFee = Number(document.getElementById('deliveryZone').value);
+      const total = activeProductForOrder.price + deliveryFee;
+      document.getElementById('totalAmountDisplay').textContent = `৳${total.toLocaleString('en-BD')}`;
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const deliveryFee = Number(document.getElementById('deliveryZone').value);
+      const total = activeProductForOrder.price + deliveryFee;
+
+      const newOrder = {
+        id: 'LFG-' + Date.now().toString().slice(-5),
+        productName: activeProductForOrder.name,
+        totalAmount: total,
+        customerName: document.getElementById('custName').value,
+        customerPhone: document.getElementById('custPhone').value,
+        deliveryAddress: document.getElementById('custAddress').value,
+        trxId: document.getElementById('trxId').value,
+        date: new Date().toLocaleString('bn-BD', { timeZone: 'Asia/Dhaka' })
+      };
+
+      ordersList.unshift(newOrder);
+      localStorage.setItem('lfg_orders', JSON.stringify(ordersList));
+
+      renderAdminOrders();
+      closeModal('orderModal');
+      e.target.reset();
+      alert('✅ আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে এবং অ্যাডমিন প্যানেলে যুক্ত হয়েছে!');
+    }
+
+    function openAIModal(name, cat, baseDesc) {
+      const modal = document.getElementById('aiModal');
+      const content = document.getElementById('aiContent');
+      modal.classList.add('open');
+
+      let aiAnalysis = `<strong>${name}</strong> একটি চমৎকার <strong>${cat}</strong> ক্যাটাগরির পণ্য।<br><br>`;
+      aiAnalysis += `🔹 <strong>কেন তৈরি ও কেন কিনবেন:</strong> ${baseDesc}<br><br>`;
+      if (cat.includes("ইননারওয়্যার") || cat.includes("পাঞ্জাবি") || cat.includes("শাড়ি")) {
+        aiAnalysis += "🔹 <strong>কখন পরবেন:</strong> আরামদায়ক ফিট ও মানের কারণে দৈনন্দিন ব্যবহার বা বিশেষ আয়োজনে সহজেই পরা যায়।<br>";
+        aiAnalysis += "🔹 <strong>রোদে দেওয়া ও যত্ন:</strong> হালকা বা হাতে ধোয়ার পরামর্শ দেওয়া হয়। কড়া রোদে দীর্ঘক্ষণ না রেখে ছায়াযুক্ত বাতাসে শুকালে কাপড় ও ইলাস্টিক/রং দীর্ঘদিন ভালো থাকে।";
+      } else if (cat.includes("ঘড়ি")) {
+        aiAnalysis += "🔹 <strong>কখন পরবেন:</strong> অফিস, দৈনন্দিন কাজ বা যেকোনো অনুষ্ঠানে পরার উপযোগী।<br>";
+        aiAnalysis += "🔹 <strong>রোদে দেওয়া ও যত্ন:</strong> সরাসরি কড়া রোদে দীর্ঘক্ষণ ফেলে রাখবেন না; অতিরিক্ত গরম পানি ও কেমিক্যাল এড়িয়ে চলুন।";
+      } else {
+        aiAnalysis += "🔹 <strong>কখন পরবেন ও যত্ন:</strong> নিয়মিত ব্যবহারের জন্য উপযোগী। পরিষ্কার ও শুকনো স্থানে রাখলে স্থায়িত্ব বেশি থাকে।";
+      }
+
+      content.innerHTML = aiAnalysis;
+    }
+
+    function toggleAdminPanel() {
+      const panel = document.getElementById('adminPanel');
+      if (panel.classList.contains('open')) {
+        panel.classList.remove('open');
+        return;
+      }
+      const pass = prompt("অ্যাডমিন প্যানেলে প্রবেশ করতে পাসওয়ার্ড দিন:");
+      if (pass === "1234") {
+        panel.classList.add('open');
+        renderAdminOrders();
+      } else if (pass !== null) {
+        alert("ভুল পাসওয়ার্ড!");
+      }
+    }
+
+    function renderAdminOrders() {
+      const container = document.getElementById('ordersContainer');
+      if (!ordersList.length) {
+        container.innerHTML = `<p style="color: var(--muted);">কোনো নতুন অর্ডার জমা পড়েনি।</p>`;
+        return;
+      }
+
+      container.innerHTML = ordersList.map(o => `
+        <div class="order-item">
+          <div class="order-header">
+            <span>অর্ডার আইডি: ${o.id}</span>
+            <span>মোট: ৳${Number(o.totalAmount).toLocaleString('en-BD')}</span>
+          </div>
+          <p><strong>পণ্য:</strong> ${o.productName}</p>
+          <p><strong>গ্রাহক:</strong> ${o.customerName} (${o.customerPhone})</p>
+          <p><strong>ঠিকানা:</strong> ${o.deliveryAddress}</p>
+          <div style="background: rgba(16, 185, 129, 0.1); padding: 6px; border-radius: 4px; margin-top: 8px; font-size: 12px;">
+            🆔 <strong>ট্রানজেকশন আইডি / তথ্য:</strong> ${o.trxId}
+          </div>
+          <p style="text-align: right; font-size: 11px; color: var(--muted); margin-top: 6px;">তারিখ: ${o.date}</p>
+        </div>
+      `).join('');
+    }
+
+    function shareProduct(name, price) {
+      const text = `লক্ষ্মীপুর ফ্যাশন গ্যালারি থেকে ${name} কিনুন মাত্র ৳${price} এ!`;
+      if (navigator.share) {
+        navigator.share({ title: 'লক্ষ্মীপুর ফ্যাশন গ্যালারি', text: text, url: window.location.href }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+        alert("লিংকটি কপি হয়েছে!");
+      }
+    }
+
+    infunction closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('open');
+    }
+
+    function openOrderModal(productId) {
+      activeProductForOrder = allProducts.find(p => p.id === productId);
+      document.getElementById('selectedProductInfo').textContent = `নির্বাচিত পণ্য: ${activeProductForOrder.name} (মূল্য: ৳${activeProductForOrder.price})`;
+      updateTotalAmount();
+      document.getElementById('orderModal').classList.add('open');
+    }
+
+    function updateTotalAmount() {
+      if (!activeProductForOrder) return;
+      const deliveryFee = Number(document.getElementById('deliveryZone').value);
+      const total = activeProductForOrder.price + deliveryFee;
+      document.getElementById('totalAmountDisplay').textContent = `৳${total.toLocaleString('en-BD')}`;
+    }
+
+    function handleOrderSubmit(e) {
+      e.preventDefault();
+      const deliveryFee = Number(document.getElementById('deliveryZone').value);
+      const total = activeProductForOrder.price + deliveryFee;
+
+      const newOrder = {
+        id: 'LFG-' + Date.now().toString().slice(-5),
+        productName: activeProductForOrder.name,
+        totalAmount: total,
+        customerName: document.getElementById('custName').value,
+        customerPhone: document.getElementById('custPhone').value,
+        deliveryAddress: document.getElementById('custAddress').value,
+        trxId: document.getElementById('trxId').value,
+        date: new Date().toLocaleString('bn-BD', { timeZone: 'Asia/Dhaka' })
+      };
+
+      ordersList.unshift(newOrder);
+      localStorage.setItem('lfg_orders', JSON.stringify(ordersList));
+
+      renderAdminOrders();
+      closeModal('orderModal');
+      e.target.reset();
+      alert('✅ আপনার অর্ডারটি সফলভাবে গৃহীত হয়েছে এবং অ্যাডমিন প্যানেলে যুক্ত হয়েছে!');
+    }
+    function openAIModal(name, cat, baseDesc) {
+      const modal = document.getElementById('aiModal');
+      const content = document.getElementById('aiContent');
+      modal.classList.add('open');
+
+      let aiAnalysis = `<strong>${name}</strong> একটি চমৎকার <strong>${cat}</strong> ক্যাটাগরির পণ্য।<br><br>`;
+      aiAnalysis += `🔹 <strong>কেন তৈরি ও কেন কিনবেন:</strong> ${baseDesc}<br><br>`;
+      if (cat.includes("ইননারওয়্যার") || cat.includes("পাঞ্জাবি") || cat.includes("শাড়ি")) {
+        aiAnalysis += "🔹 <strong>কখন পরবেন:</strong> আরামদায়ক ফিট ও মানের কারণে দৈনন্দিন ব্যবহার বা বিশেষ আয়োজনে সহজেই পরা যায়।<br>";
+        aiAnalysis += "🔹 <strong>রোদে দেওয়া ও যত্ন:</strong> হালকা বা হাতে ধোয়ার পরামর্শ দেওয়া হয়। কড়া রোদে দীর্ঘক্ষণ না রেখে ছায়াযুক্ত বাতাসে শুকালে কাপড় ও ইলাস্টিক/রং দীর্ঘদিন ভালো থাকে।";
+      } else if (cat.includes("ঘড়ি")) {
+        aiAnalysis += "🔹 <strong>কখন পরবেন:</strong> অফিস, দৈনন্দিন কাজ বা যেকোনো অনুষ্ঠানে পরার উপযোগী।<br>";
+        aiAnalysis += "🔹 <strong>রোদে দেওয়া ও যত্ন:</strong> সরাসরি কড়া রোদে দীর্ঘক্ষণ ফেলে রাখবেন না; অতিরিক্ত গরম পানি ও কেমিক্যাল এড়িয়ে চলুন।";
+      } else {
+        aiAnalysis += "🔹 <strong>কখন পরবেন ও যত্ন:</strong> নিয়মিত ব্যবহারের জন্য উপযোগী। পরিষ্কার ও শুকনো স্থানে রাখলে স্থায়িত্ব বেশি থাকে।";
+      }
+
+      content.innerHTML = aiAnalysis;
+    }
+    function toggleAdminPanel() {
+      const panel = document.getElementById('adminPanel');
+      if (panel.classList.contains('open')) {
+        panel.classList.remove('open');
+        return;
+      }
+      const pass = prompt("অ্যাডমিন প্যানেলে প্রবেশ করতে পাসওয়ার্ড দিন:");
+      if (pass === "1234") {
+        panel.classList.add('open');
+        renderAdminOrders();
+      } else if (pass !== null) {
+        alert("ভুল পাসওয়ার্ড!");
+      }
+    }
+
+    function renderAdminOrders() {
+      const container = document.getElementById('ordersContainer');
+      if (!ordersList.length) {
+        container.innerHTML = `<p style="color: var(--muted);">কোনো নতুন অর্ডার জমা পড়েনি।</p>`;
+        return;
+      }
+
+      container.innerHTML = ordersList.map(o => `
+        <div class="order-item">
+          <div class="order-header">
+            <span>অর্ডার আইডি: ${o.id}</span>
+            <span>মোট: ৳${Number(o.totalAmount).toLocaleString('en-BD')}</span>
+          </div>
+          <p><strong>পণ্য:</strong> ${o.productName}</p>
+          <p><strong>গ্রাহক:</strong> ${o.customerName} (${o.customerPhone})</p>
+          <p><strong>ঠিকানা:</strong> ${o.deliveryAddress}</p>
+          <div style="background: rgba(16, 185, 129, 0.1); padding: 6px; border-radius: 4px; margin-top: 8px; font-size: 12px;">
+            🆔 <strong>ট্রানজেকশন আইডি / তথ্য:</strong> ${o.trxId}
+          </div>
+          <p style="text-align: right; font-size: 11px; color: var(--muted); margin-top: 6px;">তারিখ: ${o.date}</p>
+        </div>
+      `).join('');
+    }
+    function shareProduct(name, price) {
+      const text = `লক্ষ্মীপুর ফ্যাশন গ্যালারি থেকে ${name} কিনুন মাত্র ৳${price} এ!`;
+      if (navigator.share) {
+        navigator.share({ title: 'লক্ষ্মীপুর ফ্যাশন গ্যালারি', text: text, url: window.location.href }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+        alert("লিংকটি কপি হয়েছে!");
+      }
+    }
+
+    init();
+  </script>
+</body>
+</htm.toast-box { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1e293b; color: #f8fafc; border: 1px solid var(--accent-2); padding: 10px 16px; border-radius: 10px; font-size: 13px; z-index: 300; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+    .toast-box.show { display: block; }
+
+    function showToast(msg) {
+      let toast = document.getElementById('lfgToast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'lfgToast';
+        toast.className = 'toast-box';
+        document.body.appendChild(toast);
+      }
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(window._lfgToastTimer);
+      window._lfgToastTimer = setTimeout(() toast.classList.remove('show'), 2800);
+    }
+    function deleteOrder(orderId) {
+      if (!confirm('এই অর্ডারটি মুছে ফেলতে চান?')) return;
+      ordersList = ordersList.filter(o = o.i== orderId);
+      localStorage.setItem('lfg_orders', JSON.stringify(ordersList));
+      renderAdminOrders();
+      showToast('অর্ডারটি ডিলিট করা হয়েছে');
+    }
+
+    function clearAllOrders() {
+      if (!ordersList.length) return;
+      if (!confirm('সব অর্ডার রেকর্ড মুছে ফেলতে চান?')) return;
+      ordersList = [];
+      localStorage.setItem('lfg_orders', JSON.stringify(ordersList));
+      renderAdminOrders();
+      showToast('সব অর্ডার ক্লিয়ার করা হয়েছে');
+    }
+    function resetFilters() {
+      selectedCategory = "সব পণ্য";
+      visibleProductsCount = 12;
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
+      document.querySelectorAll('.cat-btn').forEach(b =b.classList.toggle('active', b.textContent === selectedCategory);
+      });
+      renderProducts();
+      showToast('ফিল্টার রিসেট করা হয়েছে');
+    }
+    document.addEventListener('click', function(e) {
+      if (e.target && e.target.classList && e.target.classList.contains('modal-overlay')) {
+        e.target.classList.remove('open');
+      }
+    });
+    let customProducts = JSON.parse(localStorage.getItem('lfg_custom_products')) || [];
+
+    function addCustomProduct(name, cat, price, desc, img) {
+      if (!name || !price) return;
+      const item = {
+        id: 90000 + Date.now() % 10000,
+        name: name.trim(),
+        cat: cat || "সব পণ্য",
+        price: Number(price),
+        desc: (desc || "প্রিমিয়াম মানের পণ্য। আরামদায়ক ব্যবহার ও টেকসই ডিজাইন।").trim(),
+        img: (img || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80").trim(),
+        isCustom: true
+      };
+      customProducts.unshift(item);
+      localStorage.setItem('lfg_custom_products', JSON.stringify(customProducts));
+      allProducts.unshift(item);
+      renderProducts();
+      if (typeof showToast === 'function') showToast('নতুন পণ্য যুক্ত হয়েছে');
+    }
+    function mergeCustomProductsOnLoad() {
+      if (!Array.isArray(customProducts) || !customProducts.length) return;
+      const existingIds = new Set(allProducts.mp.id));
+      const fresh = customProducts.filter(p!existingIds.has(p.id));
+      if (fresh.length) {
+        allProducts = [...fresh, ...allProducts];
+      }
+    }
+    function copyOrdersSummary() {
+      if (!ordersList.length) {
+        if (typeof showToast === 'function') showToast('কপি করার মতো কোনো অর্ডার নেই');
+        return;
+      }
+      const text = ordersList.map((o, idx) ${idx + 1}. [${o.id}] ${o.productName} | ৳${o.totalAmount} | ${o.customerName} (${o.customerPhone}) | ঠিকানা: ${o.deliveryAddress} | TrxID: ${o.trxId}`
+      ).join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+        {if (typeof showToast === 'function') showToast('সব অর্ডারের সামারি কপি হয়েছে');
+        }).catch(()function setupScrollTopButton() {
+      if (document.getElementById('lfgScrollTopBtn')) return;
+      const btn = document.createElement('button');
+      btn.id = 'lfgScrollTopBtn';
+      btn.type = 'button';
+      btn.textContent = '↑ উপরে';
+      btn.style.cssText = 'position:fixed;bottom:20px;right:16px;z-index:150;padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card2);color:var(--accent);font-weight:700;font-size:12px;cursor:pointer;display:none;box-shadow:0 6px 18px rgba(0,0,0,0.4);';
+      btn.onclick = ()window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.body.appendChild(btn);
+
+      window.addEventListener('scroll', {
+        btn.style.display = window.scrollY350 ? 'block' : 'none'function setupScrollTopButton() {
+      if (document.getElementById('lfgScrollTopBtn')) return;
+      const btn = document.createElement('button');
+      btn.id = 'lfgScrollTopBtn';
+      btn.type = 'button';
+      btn.textContent = '↑ উপরে';
+      btn.style.cssText = 'position:fixed;bottom:20px;right:16px;z-index:150;padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:var(--card2);color:var(--accent);font-weight:700;font-size:12px;cursor:pointer;display:none;box-shadow:0 6px 18px rgba(0,0,0,0.4);';
+      btn.onclick = () =window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.body.appendChild(btn);
+
+      window.addEventListener('scroll', () ={
+        btn.style.display = window.scrollY  350? 'block' : 'none'; function bootLFGExtras() {
+      mergeCustomProductsOnLoad();
+      setupScrollTopButton();
+      if (typeof renderProducts === 'function') renderProducts();
+      if (typeof renderAdminOrders === 'function') renderAdminOrders();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootLFGExtras);
+    } else {
+      bootLFGExtras();
+    }
+  <footer style="max-width:1100px; margin:24px auto 0; padding:16px; border-top:1px solid var(--border); text-align:center; font-size:12px; color:var(--muted);">
+    <div style="font-weight:700; color:var(--text); margin-bottom:4px;">লক্ষ্মীপুর ফ্যাশন গ্যালারি</div>
+    <div>চট্টগ্রাম ও লক্ষ্মীপুর | ২৪/৭ অনলাইন সাপোর্ট</div>
+    <div style="margin-top:6px;">© ২০২৬ লক্ষ্মীপুর ফ্যাশন গ্যালারি। সর্বস্বত্ব সংরক্ষিত।</div>
+  </footer>
